@@ -51,7 +51,7 @@ if (!template.includes(marker)) {
   console.error("模板里找不到 EMBEDDED_PAGE 占位符");
   process.exit(1);
 }
-const rebuilt = template.replace(marker, "const EMBEDDED_PAGE = " + JSON.stringify(source.replace(/<head[^>]*>/i, (m) => m + flag)) + ";");
+const rebuilt = template.replace(marker, () => "const EMBEDDED_PAGE = " + JSON.stringify(source.replace(/<head[^>]*>/i, (m) => m + flag)) + ";");
 
 const same = rebuilt === built;
 console.log("内联页面 " + Buffer.byteLength(source, "utf8") + " 字节");

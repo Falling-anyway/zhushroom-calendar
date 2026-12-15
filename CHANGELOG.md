@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.6
+
+- Week view: timed events now sit at their real start/end times, and overlapping events split into side-by-side columns instead of being pushed down.
+- Hover any event or DDL to see a full detail card (time, category, project, repeat, notes, status); native tooltips were removed to avoid duplicates.
+- Event cards keep content first: when narrow, auxiliary info is dropped before the title, and titles truncate by whole characters without an ellipsis.
+- Five-year diary section added under the daily review (shared theme per day, past years read-only).
+- Settings: the left tab column stays fixed while only the right pane scrolls.
+- Narrow windows: both sidebars become slide-out drawers with edge handles.
+- Categories are fully editable: reorder with up/down buttons, delete built-in categories (unused ones directly, in-use ones after moving their events to another category).
+- DDL form defaults the due time to 23:59; DDL titles use the configured course alias when space is tight.
+- Top bar is centered at every width; the greeting truncates inside its own column instead of running under the buttons.
+- Modal bottom buttons stay above Obsidian's status bar, with a sticky footer when the form scrolls.
+- Build tooling: fixed `$&`-style replacement patterns in the embedded page being interpreted by `String.replace`.
+
 ## 1.0.5
 
 - Categories are now yours to edit: rename, recolor, add or delete them by clicking a legend entry. Colors flow through event cards, the timetable and both charts.

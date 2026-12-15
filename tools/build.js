@@ -34,7 +34,8 @@ if (!/<head[^>]*>/i.test(html)) {
 }
 const page = html.replace(/<head[^>]*>/i, (m) => m + flag);
 
-const out = template.replace(marker, "const EMBEDDED_PAGE = " + JSON.stringify(page) + ";");
+/* 用函数形式替换：内联页面里的 `$&`、`$1` 等不能被 String.replace 当成替换模板 */
+const out = template.replace(marker, () => "const EMBEDDED_PAGE = " + JSON.stringify(page) + ";");
 fs.writeFileSync(path.join(root, "main.js"), out, "utf8");
 
 console.log("内置页面 " + Buffer.byteLength(page, "utf8") + " 字节（含商店版标记）");
